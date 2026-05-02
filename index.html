@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VREN — Drop Zero</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --jet: #111111;
+      --ash: #EBEBEB;
+      --slate: #888888;
+      --silver: #B8B8B8;
+      --off-white: #F4F4F4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--jet);
+      color: var(--ash);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+    }
+
+    nav::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(17,17,17,0.96) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .nav-logo {
+      text-decoration: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--ash); }
+
+    .nav-cta {
+      position: relative;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--jet) !important;
+      background: var(--ash);
+      padding: 10px 22px;
+      text-decoration: none;
+      transition: background 0.25s;
+    }
+
+    .nav-cta:hover { background: var(--silver) !important; color: var(--jet) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 64px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      margin-bottom: 32px;
+    }
+
+    .hero-title img {
+      height: clamp(56px, 8vw, 110px);
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--slate);
+      max-width: 340px;
+      line-height: 1.75;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .btn-hero-cta {
+      display: flex;
+      flex-direction: column;
+      background: var(--ash);
+      color: var(--jet);
+      text-decoration: none;
+      padding: 22px 36px;
+      position: relative;
+      overflow: hidden;
+      max-width: 420px;
+    }
+
+    .btn-hero-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--silver);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+      z-index: 0;
+    }
+
+    .btn-hero-cta:hover::after { transform: translateX(0); }
+
+    .btn-hero-main {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-hero-sub {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: rgba(17,17,17,0.5);
+      margin-top: 5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-secondary-link {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+    }
+
+    .hero-secondary-link::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero-secondary-link:hover { color: var(--ash); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #181818 0%, #222222 40%, #1a1a1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual-logo {
+      position: absolute;
+      width: 85%;
+      opacity: 0.06;
+      filter: brightness(0) invert(1);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-fabric-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 2px,
+        rgba(200,200,200,0.25) 2px,
+        rgba(200,200,200,0.25) 3px
+      );
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 48px;
+      right: 48px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 1px solid var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+      line-height: 1.5;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--slate);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: var(--slate);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-bar {
+      background: var(--ash);
+      color: var(--jet);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 18s linear infinite;
+    }
+
+    .marquee-item {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 0 40px;
+    }
+
+    .marquee-dot {
+      color: var(--slate);
+      padding: 0 8px;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── MANIFESTO ─── */
+    .manifesto {
+      padding: 140px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .manifesto-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--slate);
+      padding-top: 12px;
+    }
+
+    .manifesto-text {
+      font-size: clamp(24px, 3.5vw, 42px);
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--ash);
+      letter-spacing: -0.01em;
+    }
+
+    .manifesto-text em {
+      font-style: normal;
+      color: var(--silver);
+    }
+
+    /* ─── PALETTE ─── */
+    .palette-section {
+      padding: 0 48px 120px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 40px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .palette-swatch {
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .palette-swatch-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.4s ease;
+    }
+
+    .palette-swatch:hover .palette-swatch-inner { transform: scale(1.04); }
+
+    .palette-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 100%);
+    }
+
+    .palette-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .palette-hex {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    /* ─── PRODUCTS ─── */
+    .products-section {
+      padding: 0 48px 120px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .products-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      border-top: 1px solid rgba(140,140,140,0.2);
+      padding-top: 40px;
+    }
+
+    .products-title {
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .products-drop {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .product-card {
+      background: #161616;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--slate);
+      transition: height 0.5s ease;
+      z-index: 2;
+    }
+
+    .product-card:hover { background: #1a1a1a; }
+    .product-card:hover::before { height: 100%; }
+
+    /* ─── PRODUCT PREVIEW PLACEHOLDER ─── */
+    .product-preview {
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      background: #1c1c1c;
+    }
+
+    .product-preview-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 3px,
+        rgba(255,255,255,0.4) 3px,
+        rgba(255,255,255,0.4) 4px
+      );
+    }
+
+    .product-preview-glow {
+      position: absolute;
+      inset: 0;
+    }
+
+    .product-preview-num {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+
+    .product-coming-soon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coming-soon-inner {
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.35);
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      backdrop-filter: blur(4px);
+    }
+
+    .product-card:hover .coming-soon-inner {
+      border-color: rgba(255,255,255,0.28);
+      color: rgba(255,255,255,0.55);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    /* ─── PRODUCT INFO ─── */
+    .product-info {
+      padding: 32px 40px 40px;
+    }
+
+    .product-tag {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .product-tag::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--slate);
+    }
+
+    .product-name {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ash);
+      margin-bottom: 12px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.75;
+    }
+
+    /* ─── DROP BANNER ─── */
+    .drop-banner {
+      background: #0e0e0e;
+      border-top: 1px solid rgba(140,140,140,0.12);
+      border-bottom: 1px solid rgba(140,140,140,0.12);
+      padding: 60px 48px;
+    }
+
+    .drop-banner-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .drop-info h3 {
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 600;
+      color: var(--ash);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .drop-info p {
+      font-size: 13px;
+      color: var(--slate);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .drop-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .drop-tag {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: 1px solid rgba(140,140,140,0.3);
+      color: var(--slate);
+      padding: 8px 16px;
+      border-radius: 2px;
+    }
+
+    /* ─── WAITLIST ─── */
+    .waitlist-section {
+      padding: 140px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .waitlist-left h2 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ash);
+      margin-bottom: 24px;
+    }
+
+    .waitlist-left h2 span { color: var(--slate); }
+
+    .waitlist-left p {
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .waitlist-stats { display: flex; gap: 40px; }
+
+    .stat-item { display: flex; flex-direction: column; gap: 4px; }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--silver);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .waitlist-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+
+    .form-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .form-input {
+      background: #161616;
+      border: 1px solid rgba(140,140,140,0.2);
+      color: var(--ash);
+      padding: 16px 20px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    .form-input::placeholder { color: rgba(140,140,140,0.4); }
+    .form-input:focus { border-color: var(--slate); }
+
+    .form-submit {
+      background: var(--ash);
+      color: var(--jet);
+      border: none;
+      padding: 18px 36px;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s;
+      margin-top: 8px;
+    }
+
+    .form-submit:hover { background: var(--silver); }
+    .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .form-note {
+      font-size: 11px;
+      color: rgba(140,140,140,0.5);
+      line-height: 1.6;
+    }
+
+    /* ─── SUCCESS STATE ─── */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 48px 24px;
+      border: 1px solid rgba(140,140,140,0.2);
+    }
+
+    .form-success .success-mark {
+      font-size: 32px;
+      margin-bottom: 16px;
+      color: var(--silver);
+    }
+
+    .form-success h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ash);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .form-success p { font-size: 13px; color: var(--slate); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid rgba(140,140,140,0.12);
+      padding: 60px 48px 40px;
+    }
+
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand-logo img { height: 32px; width: auto; margin-bottom: 16px; display: block; }
+
+    .footer-brand-desc {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.75;
+      max-width: 260px;
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 20px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-links a {
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--ash); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid rgba(140,140,140,0.1);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(140,140,140,0.4);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-legal { display: flex; gap: 24px; }
+
+    .footer-legal a {
+      font-size: 11px;
+      color: rgba(140,140,140,0.4);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--slate); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 24px; }
+      .nav-links { display: none; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 24px 80px; }
+
+      .manifesto { grid-template-columns: 1fr; gap: 24px; padding: 80px 24px; }
+      .palette-section { padding: 0 24px 80px; }
+      .palette-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .products-section { padding: 0 24px 80px; }
+      .products-grid { grid-template-columns: 1fr; }
+
+      .drop-banner { padding: 48px 24px; }
+      .drop-banner-inner { flex-direction: column; align-items: flex-start; }
+
+      .waitlist-section { grid-template-columns: 1fr; gap: 48px; padding: 80px 24px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      footer { padding: 48px 24px 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo"><img src="logo.png" alt="VREN" /></a>
+    <ul class="nav-links">
+      <li><a href="#products">Collection</a></li>
+      <li><a href="#manifesto">About</a></li>
+      <li><a href="#waitlist">Waitlist</a></li>
+    </ul>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Drop Zero — Waitlist Open</p>
+      <h1 class="hero-title"><img src="logo.png" alt="VREN" /></h1>
+      <p class="hero-sub">Considered construction. Deliberate restraint. Clothing built for the person who already knows.</p>
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn-hero-cta">
+          <span class="btn-hero-main">Secure your place — before it closes</span>
+          <span class="btn-hero-sub">300 pieces per style &nbsp;·&nbsp; No restock &nbsp;·&nbsp; One drop only</span>
+        </a>
+        <a href="#products" class="hero-secondary-link">See the collection</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <img src="logo.png" alt="" class="hero-visual-logo" />
+        <div class="hero-fabric-lines"></div>
+        <div class="hero-badge">300<br>Units<br>Per<br>Style</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Drop Zero</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Waitlist Only</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">300 Units Per Style</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">No Restock</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Film Lookbook</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">The VREN Uniform</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Drop Zero</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Waitlist Only</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">300 Units Per Style</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">No Restock</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">Film Lookbook</span><span class="marquee-dot">·</span>
+      <span class="marquee-item">The VREN Uniform</span><span class="marquee-dot">·</span>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto">
+    <div class="manifesto-label">The VREN Idea</div>
+    <p class="manifesto-text">
+      We build for the person who doesn't need to be told what to wear.
+      <em>Restraint over excess. Fit over flash.</em>
+      Six pieces. No noise. Everything intentional — from the weight of the fabric to the way a hem falls.
+    </p>
+  </section>
+
+  <!-- COLOUR PALETTE -->
+  <section class="palette-section">
+    <p class="section-label">Colour Palette</p>
+    <div class="palette-grid">
+      <div class="palette-swatch">
+        <div class="palette-swatch-inner" style="background:#111111;"></div>
+        <div class="palette-info">
+          <div class="palette-name">Jet</div>
+          <div class="palette-hex">#111111</div>
+        </div>
+      </div>
+      <div class="palette-swatch">
+        <div class="palette-swatch-inner" style="background:#EBEBEB;"></div>
+        <div class="palette-info" style="background:linear-gradient(to top,rgba(0,0,0,0.35) 0%,transparent 100%);">
+          <div class="palette-name" style="color:#111;">Ash</div>
+          <div class="palette-hex" style="color:#333;">#EBEBEB</div>
+        </div>
+      </div>
+      <div class="palette-swatch">
+        <div class="palette-swatch-inner" style="background:#888888;"></div>
+        <div class="palette-info">
+          <div class="palette-name">Slate</div>
+          <div class="palette-hex">#888888</div>
+        </div>
+      </div>
+      <div class="palette-swatch">
+        <div class="palette-swatch-inner" style="background:#B8B8B8;"></div>
+        <div class="palette-info">
+          <div class="palette-name">Silver</div>
+          <div class="palette-hex">#B8B8B8</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="products-header">
+      <span class="products-title">Founding Product Lineup</span>
+      <span class="products-drop">Drop "Zero"</span>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-preview">
+          <div class="product-preview-grain"></div>
+          <div class="product-preview-glow" style="background:radial-gradient(ellipse at 30% 60%, rgba(255,255,255,0.04) 0%, transparent 65%);"></div>
+          <div class="product-preview-num">01 / 06</div>
+          <div class="product-coming-soon"><span class="coming-soon-inner">Coming Soon</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Core Piece</div>
+          <h3 class="product-name">Slim Pima Tee</h3>
+          <p class="product-desc">200gsm pima cotton. Structured shoulder, barely-there hem. The everyday anchor.</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-preview">
+          <div class="product-preview-grain"></div>
+          <div class="product-preview-glow" style="background:radial-gradient(ellipse at 70% 40%, rgba(255,255,255,0.05) 0%, transparent 65%);"></div>
+          <div class="product-preview-num">02 / 06</div>
+          <div class="product-coming-soon"><span class="coming-soon-inner">Coming Soon</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Signature Piece</div>
+          <h3 class="product-name">VREN Polo</h3>
+          <p class="product-desc">Petit piqué, tonal embroidery at chest. Slim through the body, deliberate collar roll.</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-preview">
+          <div class="product-preview-grain"></div>
+          <div class="product-preview-glow" style="background:radial-gradient(ellipse at 50% 70%, rgba(255,255,255,0.04) 0%, transparent 65%);"></div>
+          <div class="product-preview-num">03 / 06</div>
+          <div class="product-coming-soon"><span class="coming-soon-inner">Coming Soon</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Statement Piece</div>
+          <h3 class="product-name">Raw Flare Jean</h3>
+          <p class="product-desc">Japanese selvedge denim. High rise, raw hem, flare from knee. Gallery energy, VREN finish.</p>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-preview">
+          <div class="product-preview-grain"></div>
+          <div class="product-preview-glow" style="background:radial-gradient(ellipse at 60% 30%, rgba(255,255,255,0.04) 0%, transparent 65%);"></div>
+          <div class="product-preview-num">04 / 06</div>
+          <div class="product-coming-soon"><span class="coming-soon-inner">Coming Soon</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Drop Piece</div>
+          <h3 class="product-name">Artist Flare Trouser</h3>
+          <p class="product-desc">Heavy twill, partial paint-dip hem. The unexpected drop piece.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DROP BANNER -->
+  <div class="drop-banner">
+    <div class="drop-banner-inner">
+      <div class="drop-info">
+        <h3>Drop "Zero" — 6 pieces, 300 units per style</h3>
+        <p>Waitlist only. No restock. The VREN polo + raw flare jean = the VREN uniform. Once it's gone, it's gone. There is no second run.</p>
+      </div>
+      <div class="drop-tags">
+        <span class="drop-tag">Waitlist Drop</span>
+        <span class="drop-tag">300 Units</span>
+        <span class="drop-tag">No Restock</span>
+        <span class="drop-tag">Film Lookbook</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAITLIST -->
+  <section class="waitlist-section" id="waitlist">
+    <div class="waitlist-left">
+      <h2>Get in <span>before</span> it closes.</h2>
+      <p>Drop Zero is waitlist-only. No open cart, no second chance. Add your name now and you'll be notified 48 hours before the drop opens.</p>
+      <div class="waitlist-stats">
+        <div class="stat-item">
+          <span class="stat-number">6</span>
+          <span class="stat-label">Pieces</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">300</span>
+          <span class="stat-label">Per Style</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">0</span>
+          <span class="stat-label">Restocks</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <form class="waitlist-form" id="waitlistForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="name">Full Name</label>
+          <input class="form-input" type="text" id="name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="interest">Primary Interest</label>
+          <select class="form-input" id="interest" style="appearance:none;cursor:pointer;">
+            <option value="">All pieces</option>
+            <option value="Slim Pima Tee">Slim Pima Tee</option>
+            <option value="VREN Polo">VREN Polo</option>
+            <option value="Raw Flare Jean">Raw Flare Jean</option>
+            <option value="Artist Flare Trouser">Artist Flare Trouser</option>
+          </select>
+        </div>
+        <button class="form-submit" id="submitBtn" type="submit">Reserve My Spot</button>
+        <p class="form-error" id="formError" style="display:none;font-size:12px;color:#c97a7a;margin-top:4px;"></p>
+        <p class="form-note">No spam. One email when the drop opens. Unsubscribe any time.</p>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-mark">✦</div>
+        <h4>You're on the list.</h4>
+        <p>We'll send one email 48 hours before Drop Zero opens. Watch for it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-logo"><img src="logo.png" alt="VREN" /></div>
+          <p class="footer-brand-desc">Considered construction. Deliberate restraint. Clothing built for the person who already knows.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Collection</div>
+          <ul class="footer-links">
+            <li><a href="#products">Drop Zero</a></li>
+            <li><a href="#products">Slim Pima Tee</a></li>
+            <li><a href="#products">VREN Polo</a></li>
+            <li><a href="#products">Raw Flare Jean</a></li>
+            <li><a href="#products">Artist Flare Trouser</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Brand</div>
+          <ul class="footer-links">
+            <li><a href="#manifesto">The Idea</a></li>
+            <li><a href="#waitlist">Waitlist</a></li>
+            <li><a href="#">Film Lookbook</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Stockists</div>
+          <ul class="footer-links">
+            <li><a href="#">Waitlist Only</a></li>
+            <li><a href="#">No Retail Partners</a></li>
+            <li><a href="#">Direct Drop</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 VREN. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Returns</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const errorEl = document.getElementById('formError');
+
+      btn.disabled = true;
+      btn.textContent = 'Securing your place…';
+      errorEl.style.display = 'none';
+
+      const body = {
+        name:     document.getElementById('name').value,
+        email:    document.getElementById('email').value,
+        interest: document.getElementById('interest').value,
+      };
+
+      try {
+        const res = await fetch('http://localhost:3000/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          errorEl.textContent = data.error || 'Something went wrong. Please try again.';
+          errorEl.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Reserve My Spot';
+          return;
+        }
+
+        document.getElementById('waitlistForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+
+      } catch {
+        errorEl.textContent = 'Could not reach the server. Make sure it is running.';
+        errorEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Reserve My Spot';
+      }
+    }
+
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60 ? 'rgba(17,17,17,0.97)' : '';
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
